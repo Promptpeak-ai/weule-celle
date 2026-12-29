@@ -1,0 +1,53 @@
+{
+  "input": "d7ffd8b25c04dfd047d947ffe8fbcff7fb2561f42582592b1253d56546862307",
+  "blend": "b8146735fd236ad307701eb0fac65162164ed8545057ca789c29e6df78a23240",
+  "script": "e4386bc366cd7036da28adfef34817402af4c7733f0690b4931225ae71120d8e",
+  "bytes": 20954516,
+  "glb": "7beafddf90862169ac36a33bbbeae9cd529887b72545ebe47e4bbf215d2cb163",
+  "n": 1638451,
+  "faces": 3183800,
+  "parts": 2624,
+  "profiled": 12,
+  "proof": [
+    {
+      "mode": "ATTRIBUTES",
+      "count": 1638451,
+      "stride": 12,
+      "input": "cfcb7aaaaab4a03cdfefa62cb263688e2e3573b7d0f0a8dea8f4342cbf31b442",
+      "output": "cfcb7aaaaab4a03cdfefa62cb263688e2e3573b7d0f0a8dea8f4342cbf31b442",
+      "compressed": "56719b692269e8dae3d2b96ce90b9a0d80cf9d9d13cbabab2ad95637d3ed855b",
+      "shifts": 0,
+      "bytes": 11009969
+    },
+    {
+      "mode": "TRIANGLES",
+      "count": 9551400,
+      "stride": 4,
+      "input": "25b75ee8e9c2c4b913951a86549037c2ffdc86b2a9cc9f6f6a56b287858b1d0c",
+      "output": "7864442f4a030dd98dcac8ee4ceab5da9c181c46e89fc2d72908418dc3f629a5",
+      "compressed": "46b672432145b1d2ac4910da422f3b45650fb9f980668475fa9cbd84254008cb",
+      "shifts": 164089,
+      "bytes": 9704562
+    },
+    {
+      "mode": "ATTRIBUTES",
+      "count": 1638451,
+      "stride": 4,
+      "input": "b96bb2126c14089c03cf43ae03cef7aa4ae82a6a58f60e871b7f9f631808964d",
+      "output": "b96bb2126c14089c03cf43ae03cef7aa4ae82a6a58f60e871b7f9f631808964d",
+      "compressed": "9437e22ec55e3f7be81156750e20b33e217e9b92f348ee2ef6ecb515b6804a15",
+      "shifts": 0,
+      "bytes": 117723
+    },
+    {
+      "mode": "ATTRIBUTES",
+      "count": 1638451,
+      "stride": 4,
+      "input": "92437f77858555ce48bf43135a09a2d3fdc9b0207e45bb816ab9a147966d7ef9",
+      "output": "92437f77858555ce48bf43135a09a2d3fdc9b0207e45bb816ab9a147966d7ef9",
+      "compressed": "3717b846b2addaa3e6638ca852e5aeea83af2cae5fae45f7d19b461f48a930a0",
+      "shifts": 0,
+      "bytes": 120227
+    }
+  ]
+}

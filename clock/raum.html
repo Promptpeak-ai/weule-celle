@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de" class="ohne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101616">
+<title>Zwölf Schläge · Ein Herzschlag von Celle</title>
+<meta name="description" content="Wie sich das Weule-Uhrwerk der Neuenhäuser Kirche in Celle bewegt. Eine interaktive 3D-Rekonstruktion nach 800 Fotos mit Stundenschlag, Zeitlupe und Schnitt durch die Trommel.">
+<link rel="icon" type="image/svg+xml" href="uhr.svg">
+<link rel="preload" href="buehne/AmFenster.webp" as="image">
+<link rel="stylesheet" href="buehne/raum.css?v=b83ea0d07507">
+<script>
+(()=>{let p=new URLSearchParams(location.search),r=document.documentElement;
+ const lang=/^de(?:-|_|$)/i.test(p.get('lang')||navigator.languages?.[0]||navigator.language||'en')?'de':'en';
+ r.lang=lang;r.className='mit';
+ if(p.has('bild'))location.replace('ansicht.html'+location.search+location.hash)
+ if(lang==='en'){document.title='Twelve strikes · A Heartbeat of Celle';document.querySelector('meta[name=description]').content='Turn the count wheel, compare the movement with the 2020 photographs and watch the clock at Neuenhäuser Church in Celle strike twelve in 3D.'}
+})()
+</script>
+</head>
+<body data-state="loading">
+<a class="skip" href="#surface"><span class="de" lang="de">Direkt zur Uhr</span><span class="en" lang="en">Skip to the clock</span></a>
+<header class="wide top">
+ <a class="brand" id="home" data-heim="./" href="./?lang=de#rundgang" data-link="home"><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.8" stroke-width=".92"/><circle cx="17" cy="17" r="12.8" stroke-dasharray=".9 5.803" stroke-width="2.66"/><path d="M17 7v10l6 3"/><circle cx="17" cy="17" r="1"/></svg><span><span class="de" lang="de">Ein Herzschlag von Celle</span><span class="en" lang="en">A Heartbeat of Celle</span></span></a>
+ <nav>
+ <a href="./?lang=de#rundgang" data-link="tour"><span class="de" lang="de">Fotoführung</span><span class="en" lang="en">Photo tour</span></a>
+ <a href="#herkunft" id="clue"><span class="de" lang="de">Wie die Uhr funktioniert</span><span class="en" lang="en">How the clock works</span></a>
+ <div class="langs"><a id="de" hreflang="de" lang="de" href="raum.html?lang=de">DE</a><i aria-hidden="true">/</i><a id="en" hreflang="en" lang="en" href="raum.html?lang=en">EN</a></div>
+ </nav>
+</header>
+<main>
+ <h1 class="sr"><span class="de" lang="de">Die Turmuhr in Bewegung</span><span class="en" lang="en">The tower clock in motion</span></h1>
+ <section class="wide player" id="stage" aria-label="Die Turmuhr" data-en="The tower clock">
+  <div id="surface" tabindex="0" role="group" aria-describedby="hint" aria-label="Drehbare Ansicht des Uhrwerks" data-en="Rotatable view of the clock">
+   <img id="still" src="buehne/AmFenster.webp" width="1920" height="1200" fetchpriority="high" alt="Das blaue Uhrwerk neben dem Turmfenster, dahinter die Dächer von Celle." draggable="false">
+   <canvas id="canvas" width="32" height="20" aria-hidden="true"></canvas>
+   <div id="glass" hidden>
+    <img id="photo29" width="1440" height="1080" alt="" draggable="false">
+    <div id="measure" aria-hidden="true" hidden></div>
+    <div class="rule" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span></div>
+    <span class="plateName" id="photoName" aria-hidden="true"></span>
+    <span class="plateName modelName" id="modelName" aria-hidden="true"><span class="de" lang="de">3D-Modell</span><span class="en" lang="en">3D model</span></span>
+    <input id="divide" type="range" min="0" max="100" step="1" value="50" disabled aria-label="Anteil des Originalfotos von links" data-en="Share of the photograph shown from the left" aria-describedby="photoHelp">
+   </div>
+   <div id="msg" class="loading" role="status"><span><span class="de" lang="de">Uhrwerk wird geladen</span><span class="en" lang="en">Loading the clock</span></span> <b id="percent"></b></div>
+   <button id="reverse" type="button" disabled hidden><span class="de" lang="de">Seil um 9 Uhr</span><span class="en" lang="en">Cable at 9 am</span></button>
+   <div class="screenTools">
+     <button id="zoomout" disabled aria-label="Verkleinern" data-en="Zoom out"><svg class="minus" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M5 12h14"/></svg></button>
+     <button id="zoomin" disabled aria-label="Vergrößern" data-en="Zoom in"><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M5 12h14m-7-7v14"/></svg></button>
+     <button id="reset" disabled aria-label="Blick zurücksetzen" data-en="Reset view"><svg class="reset" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M3.3 5.2v6h6M3.5 11a8.6 8.6 0 1 1 2.6 7.3"/></svg></button>
+     <button id="full" disabled aria-label="Großansicht" data-en="Expand" aria-pressed="false"><svg class="full" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+   </div>
+   <div id="hand" role="slider" aria-label="Zwölf Schläge am Zählrad verfolgen" data-en="Follow twelve strikes on the count wheel" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-describedby="hint" tabindex="0" hidden>
+    <svg id="trace" aria-hidden="true"></svg><span id="gem" aria-hidden="true"></span>
+   </div>
+   <button id="returnToRoom" disabled>← &nbsp;<span class="de" lang="de">Zur Kammer</span><span class="en" lang="en">Back to the room</span></button>
+   <div id="pin" hidden></div>
+   <video id="fallback" hidden playsinline preload="none" poster="buehne/AmFenster.webp" width="1920" height="1200" aria-label="Die zwölf Schläge als Film" data-en="The twelve strikes on film"></video>
+  </div>
+  <div class="surveyor" id="survey" hidden>
+   <div class="pairHead">
+    <p class="over"><span class="de" lang="de">Foto und Modell</span><span class="en" lang="en">Photo and model</span></p>
+    <h2><span class="de" lang="de">Blick von</span><span class="en" lang="en">View from</span></h2>
+    <div class="pair"><button data-site="links" disabled><span class="de" lang="de">links</span><span class="en" lang="en">left</span></button><button data-site="rechts" disabled><span class="de" lang="de">rechts</span><span class="en" lang="en">right</span></button></div>
+   </div>
+   <div class="pairStuff">
+    <p id="photoHelp" role="status"><span class="de" lang="de">Zieh die Linie über das Uhrwerk. Foto und Modell zeigen denselben Blickwinkel.</span><span class="en" lang="en">Drag the divider across the clock. The photo and the model share the same viewpoint.</span></p>
+    <button id="pins" disabled aria-pressed="false" aria-expanded="false" aria-controls="reading"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="7"/></svg><span class="de" lang="de">16 Messpunkte</span><span class="en" lang="en">16 landmarks</span></button>
+    <div id="reading" hidden>
+     <p><i></i> <span class="de" lang="de">Foto</span><span class="en" lang="en">Photo</span> &nbsp; <b></b> <span class="de" lang="de">Modell</span><span class="en" lang="en">Model</span></p>
+     <p id="errors"></p><a id="numbers" href="#bildfolge"><span class="de" lang="de">Wie wir messen</span><span class="en" lang="en">How we measure</span> ↘</a>
+    </div>
+   </div>
+   <button id="backMotion" disabled>← &nbsp;<span class="de" lang="de">Zum Uhrwerk</span><span class="en" lang="en">Back to the clock</span></button>
+  </div>
+  <div class="leiste">
+   <div class="dialHead">
+    <div><span class="over"><span class="de" lang="de">Stunde</span><span class="en" lang="en">Hour</span></span>
+    <div class="choice"><select id="hour" disabled aria-label="Volle Stunde auswählen" data-en="Select the hour"><option>12:00</option></select><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M6 9l6 6 6-6"/></svg></div></div>
+    <span id="phase" class="phase"><span class="de" lang="de">Vorlauf</span><span class="en" lang="en">Run-up</span></span>
+   </div>
+   <div class="views" id="views" role="group" aria-label="Blick wählen" data-en="Choose view">
+    <button disabled data-go="kammer" aria-pressed="true"><span>I</span><span class="de" lang="de">Kammer</span><span class="en" lang="en">Room</span></button>
+    <button disabled data-go="raeder" aria-pressed="false"><span>II</span><span class="de" lang="de">Zählrad</span><span class="en" lang="en">Count wheel</span></button>
+    <button disabled data-go="stift" aria-pressed="false"><span>III</span><span class="de" lang="de">Tasthebel</span><span class="en" lang="en">Feeler</span></button>
+    <button disabled data-go="zug" aria-pressed="false"><span>IV</span><span class="de" lang="de">Zugdraht</span><span class="en" lang="en">Pull wire</span></button>
+    <button disabled data-go="haken" aria-pressed="false"><span>V</span><span class="de" lang="de">Sperre</span><span class="en" lang="en">Stop lever</span></button>
+    <button disabled data-go="innen" aria-pressed="false"><span>VI</span><span class="de" lang="de">Schnitt</span><span class="en" lang="en">Cutaway</span></button>
+   </div>
+   <div class="strikes"><span id="countLabel" class="over"><span class="de" lang="de">Schläge</span><span class="en" lang="en">Strikes</span></span><div aria-labelledby="countLabel" role="group"><b id="count">00</b><span id="total"> / 12</span></div></div>
+  </div>
+  <div class="pult">
+   <button id="play" class="start" disabled aria-label="Abspielen" data-en="Play"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.9 4.1v15.8L20 12z"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="replay" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M3.5 5.4v5.3h5.3M3.7 10.1a8.7 8.7 0 1 1 2.4 8.3M11 9v6l4.6-3z"/></svg></button>
+   <div class="timeBox">
+    <div class="bar"><span id="bar"></span><span id="cuts"></span></div>
+    <input id="seek" type="range" min="0" value="0" max="18" step=".001" disabled aria-label="Zeit im Versuch" data-en="Time in the trial">
+   </div>
+   <span id="timer" class="smallnum">0:00</span>
+   <div class="nudge">
+    <button id="prev" disabled aria-label="Ein Bild zurück" data-en="One frame back"><svg class="prev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M5.5 5v14M18.5 5v14L8 12z"/></svg></button>
+    <button id="next" disabled aria-label="Ein Bild vor" data-en="One frame forward"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M18.5 5v14M5.5 5v14L16 12z"/></svg></button>
+   </div>
+   <div class="middle"><select id="speed" disabled aria-label="Geschwindigkeit" data-en="Playback speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option><option value="0.1">⅒×</option><option value="2">2×</option></select><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M6 9l6 6 6-6"/></svg></div>
+   <button id="sound" disabled aria-label="Modellklang" data-en="Model sound" aria-pressed="false"><svg class="quiet" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M3 9h4l5-4v14l-5-4H3zM16 9l5.5 6m0-6L16 15"/></svg><svg class="loud" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M2 9h4l5-4v14l-5-4H2zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+   <button id="rewind" disabled aria-label="Zum Anfang" data-en="Jump to the beginning"><svg class="reset" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M3.3 5.2v6h6M3.5 11a8.6 8.6 0 1 1 2.6 7.3"/></svg></button>
+  </div>
+  <div id="no3d" hidden role="status"></div>
+  <aside id="readout" hidden>
+    <div><p class="over" id="location"></p><h2 id="what"></h2></div>
+    <p id="description"></p><a id="source" href="wellen/kraftweg.html?lang=de#mechanik"><span class="de" lang="de">Details</span><span class="en" lang="en">Details</span> ↗</a>
+    <button id="close" aria-label="Hinweis schließen" data-en="Close note"><svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M5 5l14 14m0-14L5 19"/></svg></button>
+  </aside>
+ </section>
+ <div class="wide under">
+  <p id="hint"><span class="de" lang="de">Zieh am Bild, um den Blickwinkel zu ändern. Tippe auf ein Teil, um mehr darüber zu erfahren.</span><span class="en" lang="en">Drag to change the view. Tap a part to find out what it does.</span></p>
+  <div class="trials">
+  <button id="takeWheel" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5a8.6 8.6 0 1 0 9-.65l-2.2-.8M16 1l-2.9 2.5 2.2 3.2"/><circle cx="12" cy="12" r="2.45"/></svg><span class="de" lang="de">Am Zählrad drehen · 12 Uhr</span><span class="en" lang="en">Turn the count wheel · Noon</span></button>
+  <button id="inspect" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h4M5 19h4M15 5h4M15 19h4M3 5v14M21 5v14M12 2v20M8 10l-2 2 2 2m8-4 2 2-2 2"/></svg><span class="de" lang="de">Mit Foto vergleichen</span><span class="en" lang="en">Compare with photo</span></button>
+  </div>
+  <p id="assumption"><span class="de" lang="de">Modellversuch · Zeitraffer bis zur vollen Stunde</span><span class="en" lang="en">Model test · Time speeds up before the hour</span></p>
+  <p class="sit" id="guide"></p>
+ </div>
+ <noscript><p class="wide">Für die 3D-Ansicht wird JavaScript benötigt. <a href="buehne/Mittag.mp4">Film ansehen · Watch the film ↗</a></p></noscript>
+ <section class="wide journal" id="herkunft">
+ <div class="intro">
+  <p class="over"><span class="de" lang="de">Neuenhäuser Kirche, Celle</span><span class="en" lang="en">Neuenhäuser Church, Celle</span></p>
+  <h2><span class="de" lang="de">Was hält das Schlagwerk an?</span><span class="en" lang="en">What stops the clock from striking?</span></h2>
+  <p><span class="de" lang="de">Auf den Fotos lässt sich der Abstand zwischen zwei Zähnen messen. Wann ein Hebel fällt, erkennen wir erst, wenn sich das Rad dreht. Im Modell kannst du an dieser Stelle anhalten und die Bewegung Bild für Bild verfolgen.</span><span class="en" lang="en">We can measure the gap between two teeth in a photograph. To see when a lever drops, we need to turn the wheel. Pause the model at that point and follow the motion one frame at a time.</span></p>
+  <nav class="links"><a id="test" href="takt.html?lang=de#zahlen" data-link="test"><span class="de" lang="de">Kerbe am Zählrad schließen</span><span class="en" lang="en">Close a notch on the count wheel</span> ↗</a><a href="wellen/kraftweg.html?lang=de#mechanik" data-link="path"><span class="de" lang="de">Der Weg der Kraft</span><span class="en" lang="en">Follow the drive</span> ↗</a><a href="aufbau.html?lang=de" data-link="assembly"><span class="de" lang="de">Erklärfilm</span><span class="en" lang="en">Watch the film</span> · 2:30 ↗</a></nav>
+ </div>
+ <div class="story">
+  <section><h3><span class="de" lang="de">Zwölf Uhr</span><span class="en" lang="en">Noon</span></h3>
+   <p><span class="de" lang="de">Neben der Gravur „Mittag“ hebt ein Stift den rechten Tasthebel an. Schau dann auf das Zählrad in der Mitte. Nach dem zwölften Schlag fällt der kleine Hebel am Zählrad in eine Kerbe. Dadurch kann die Sperre greifen.</span><span class="en" lang="en">A pin beside the word “Mittag” lifts the feeler on the right. Now look at the count wheel in the centre. After the twelfth strike, the small lever on the count wheel drops into a notch. This allows the stop to engage.</span></p>
+   <button class="cue" data-view="stift" data-hour="12" data-at="5.74" data-stop="6.84" data-rate=".25" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span class="de" lang="de">Erster Kontakt · ¼×</span><span class="en" lang="en">First contact · ¼×</span></button>
+   <button class="cue" data-view="stift" data-hour="12" data-at="13.63" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span class="de" lang="de">Höchster Punkt</span><span class="en" lang="en">Highest point</span></button>
+  </section>
+  <section><h3><span class="de" lang="de">21 Uhr</span><span class="en" lang="en">9 pm</span></h3>
+   <p><span class="de" lang="de">Links hebt ein zweiter Tasthebel den Haken von der Querstange A2. Beim Aufziehen dreht sich die Trommel zurück. Die Schnittansicht zeigt, wie der verdeckte Antrieb im Inneren aufgebaut sein könnte.</span><span class="en" lang="en">On the left, a second feeler lifts the hook clear of crossbar A2. The drum turns back as the cable winds up. The cutaway shows one possible arrangement of the hidden gears.</span></p>
+   <button class="cue" data-view="haken" data-hour="21" data-at="7.28" data-stop="7.78" data-rate=".1" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span class="de" lang="de">Auslösung · ⅒×</span><span class="en" lang="en">Release · ⅒×</span></button>
+   <button class="cue" data-view="haken" data-hour="21" data-at="22.52" data-stop="22.925" data-rate=".1" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span class="de" lang="de">Rückstellung · ⅒×</span><span class="en" lang="en">Return · ⅒×</span></button>
+   <button class="cue" data-view="innen" data-hour="21" data-at="13.142" data-stop="15.45" data-rate=".5" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span class="de" lang="de">In der Trommel · ½×</span><span class="en" lang="en">Inside the drum · ½×</span></button>
+   <button class="cue" data-view="seil" data-hour="9" data-at="21.73" data-stop="22.94" data-rate=".1" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span class="de" lang="de">Seilkontakt · 9 Uhr · ⅒×</span><span class="en" lang="en">Cable contact · 9 am · ⅒×</span></button>
+  </section>
+ </div>
+ </section>
+ <section class="wide notes">
+  <details id="bildfolge"><summary><span class="de" lang="de">Foto und Modell im Vergleich</span><span class="en" lang="en">Comparing the model with the photographs</span></summary>
+   <div class="compare"><figure><a href="kammer.html?lang=de#rechts" data-link="original"><img loading="lazy" src="werk/rechts.jpg" alt="Originalfoto"></a><figcaption><span class="de" lang="de">Originalaufnahme · 2020</span><span class="en" lang="en">Original photograph · 2020</span></figcaption></figure>
+   <figure><a href="buehne/AmFenster.webp"><img loading="lazy" src="buehne/AmFenster.webp" alt="3D"></a><figcaption><span class="de" lang="de">Das bewegliche Modell</span><span class="en" lang="en">The working model</span></figcaption></figure>
+   <figure><a href="kammer.html?lang=de#vergleich" data-link="compare"><img loading="lazy" src="werk/vorlage.png" alt="1927"></a><figcaption><span class="de" lang="de">Entwurf der Szene von 1927</span><span class="en" lang="en">Concept for the 1927 scene</span></figcaption></figure></div>
+   <p><span class="de" lang="de">Zieh die Trennlinie über das Zifferblatt. Das Modell steht so wie auf dem Foto. Die virtuelle Kamera übernimmt Standort, Brennweite und Verzeichnung der Kamera von 2020.</span><span class="en" lang="en">Drag the divider across the dial. The model is set to the position in the photograph. The virtual camera reproduces the viewpoint, focal length and lens distortion of the camera used in 2020.</span></p>
+   <p><span class="de" lang="de">Auf jedem der beiden Fotos haben wir 16 Stellen von Hand markiert. Im Modell legen wir um jedes dieser Bauteile einen möglichst engen Quader, dessen Kanten parallel zu den Raumachsen verlaufen. Dann vergleichen wir die Mitte des Quaders im Bild mit unserer Markierung.</span><span class="en" lang="en">We marked 16 points by hand in each of two photographs. For each corresponding part in the model, we fit the smallest box aligned with the three axes of the scene. We compare the centre of that box as it appears in the image with our mark.</span></p>
+   <p><span class="de" lang="de">Beide Fotos sind 1.440 Pixel breit. Von links gesehen beträgt der mittlere Abstand (Median) 4,7 Pixel, von rechts 6,1 Pixel. Die größten Abstände liegen bei 13,2 und 27,7 Pixeln. Eine Markierung am Rand eines Teils kann schon durch ihre Lage vom Mittelpunkt abweichen.</span><span class="en" lang="en">Each photograph is 1,440 pixels wide. The median distance is 4.7 pixels in the left view and 6.1 in the right. The largest gaps are 13.2 and 27.7 pixels respectively. A point marked on the edge of a part can naturally differ from its centre.</span></p>
+   <p><span class="de" lang="de">Wir haben dieselben Fotos schon für den Bau des Modells verwendet. Der Vergleich hilft dir, Abweichungen im Bild zu finden. Wie genau die Maße in Millimetern stimmen, bleibt offen. Licht, Holzkammer und Stadtblick sind frei gestaltet. Die Jahreszahl 1927 bezieht sich auf den Entwurf.</span><span class="en" lang="en">We used these same photographs to build the model. The comparison helps you spot differences in the image. Accuracy in millimetres remains unknown. We chose the lighting, woodwork and view over Celle for this scene. The year 1927 refers to the concept.</span></p>
+  </details>
+  <details id="pruefpunkte"><summary><span class="de" lang="de">Eine Woche mit 1.092 Schlägen</span><span class="en" lang="en">A week of 1,092 strikes</span></summary>
+   <p><span class="de" lang="de">Von ein Uhr bis zwölf Uhr schlägt die Uhr insgesamt 78-mal. Das Zählrad hat im Modell 156 Zähne. Bei jedem Schlag rückt es zwei Zähne weiter. Nach zwölf Stunden hat es sich einmal gedreht, das vordere Stiftrad erst zur Hälfte.</span><span class="en" lang="en">From one o’clock through twelve, the clock strikes 78 times. In our model the count wheel has 156 teeth and advances two teeth with each strike. Over twelve hours it makes a full turn while the front pin wheel makes half a turn.</span></p>
+   <p><span class="de" lang="de">Für den Wochentest haben wir dem Schlagwerk 168-mal den Anstoß zur vollen Stunde gegeben. Wann es wieder anhält, bestimmt das Zählrad. Erst nach dem Lauf haben wir die Schläge pro Stunde mit der Uhrzeit verglichen. Alle 168 Folgen stimmten. Das Seil wickelte sich 14-mal auf die dritte Trommel.</span><span class="en" lang="en">We started the striking train once for each of the 168 hours in a week. The count wheel determined when the train stopped. Only after the run did we check each count against the hour. All 168 counts matched. The cable wound back onto the third drum 14 times.</span></p>
+   <p><span class="de" lang="de">In <strong>5.766.253 Rechenschritten</strong> haben wir verfolgt, wie weit sich die Trommel dreht, wann das Seil auf den Taster drückt und ob der Haken einrastet. An den Schaltpunkten unterteilt das Programm einen Zeitschritt bei Bedarf in bis zu 128 kleinere Schritte. Die langen Pausen zwischen den Stunden überspringt es.</span><span class="en" lang="en">In <strong>5,766,253 simulation steps</strong> we tracked how far the drum turned, when the cable pressed on the feeler and whether the hook caught the arm. Near a switching point the program can reduce a step to 1/128 of its usual duration. It skips the long pauses between hours.</span></p>
+   <div class="stepsFig">
+    <h3><span class="de" lang="de">Warum braucht die Rechnung um 21 Uhr mehr Schritte als mittags?</span><span class="en" lang="en">Why does 9 pm take more steps to calculate than noon?</span></h3>
+    <p><span class="de" lang="de">Die Balken zeigen die Rechenschritte am ersten Tag. Wähle eine Uhrzeit, um den Ablauf zu sehen.</span><span class="en" lang="en">Each bar shows the number of simulation steps on the first day. Select a time to watch the movement.</span></p>
+    <button class="hourBars" style="--len:17.456913%" data-view="kammer" data-hour="12" data-at="2.66" data-stop="30" data-rate="1" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="de" lang="de">12 Uhr · 12 Schläge</span><span class="en" lang="en">Noon · 12 strikes</span></span><b><span class="de" lang="de">33.618<span class="sr"> Schritte</span></span><span class="en" lang="en">33,618<span class="sr"> steps</span></span></b><em aria-hidden="true"></em></button>
+    <button class="hourBars" style="--len:3.756420%" data-view="raeder" data-hour="13" data-at="2.66" data-stop="30" data-rate="1" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="de" lang="de">13 Uhr · 1 Schlag</span><span class="en" lang="en">1 pm · 1 strike</span></span><b><span class="de" lang="de">7.234<span class="sr"> Schritte</span></span><span class="en" lang="en">7,234<span class="sr"> steps</span></span></b><em aria-hidden="true"></em></button>
+    <button class="hourBars" style="--len:100.000000%" data-view="haken" data-hour="21" data-at="2.66" data-stop="30" data-rate="1" disabled><svg class="direction" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="de" lang="de">21 Uhr · 9 Schläge und Aufzug</span><span class="en" lang="en">9 pm · 9 strikes and winding</span></span><b><span class="de" lang="de">192.577<span class="sr"> Schritte</span></span><span class="en" lang="en">192,577<span class="sr"> steps</span></span></b><em aria-hidden="true"></em></button>
+    <p><span class="de" lang="de">Für den einzelnen Schlag um 13 Uhr braucht das Modell 3.234 Rechenschritte. In weiteren 4.000 Schritten prüfen wir, ob das Werk zur Ruhe kommt. Um 21 Uhr beginnt der Aufzug noch während der neun Schläge. Bis die Trommel ruht, sind fast sechsmal so viele Rechenschritte nötig wie mittags.</span><span class="en" lang="en">The single strike at 1 pm takes 3,234 simulation steps. We use another 4,000 to check that the mechanism comes to rest. At 9 pm, winding begins while the clock is still striking. By the time the drum stops, the calculation has taken nearly six times as many steps as at noon.</span></p>
+   </div>
+   <p><span class="de" lang="de">Für die Darstellung im Browser reichen 4.914 Stellungen aus dem Tageslauf. Dazwischen berechnet der Browser, wie sich die Teile bewegen. An <strong>82.120 Zeitpunkten</strong> haben wir diese Bewegung mit der vollständigen Rechnung verglichen, darunter die Winkel der Querstange A2 und des Hakens S5.</span><span class="en" lang="en">The browser uses 4,914 positions from the one-day simulation to calculate how the parts move in between. At <strong>82,120 points in time</strong> we compared that motion with the full calculation, including the angles of crossbar A2 and hook S5.</span></p>
+   <p><span class="de" lang="de">Aus den 800 Fotos konnten wir 776 Kamerapositionen bestimmen. Damit lassen sich Formen und Abstände prüfen. Wie die verdeckten Teile im Turm zusammenarbeiten, wissen wir nur zum Teil.</span><span class="en" lang="en">We recovered 776 camera positions from 800 photographs. These let us check shapes and distances. We still have only a partial picture of how the hidden parts work together.</span></p>
+  </details>
+  <details id="rechnung"><summary><span class="de" lang="de">Wie wir das 3D-Modell prüfen</span><span class="en" lang="en">How we tested the 3D model</span></summary>
+   <p><span class="de" lang="de">Im Modell bewegen sich 494 Teile in 32 Gruppen. Die Hemmung gibt den Takt für die Zeiger vor. Um wie viel sich ein Zahnrad bei jedem Schlag dreht, hängt von der Übersetzung ab. Gibt der Bolzen den Hebel frei, fällt der Zugdraht.</span><span class="en" lang="en">The model moves 494 parts in 32 groups. The escapement sets the pace of the hands. The gear ratios determine how far the wheels turn on each strike. The pull wire drops when the pin releases the lever.</span></p>
+   <p><span class="de" lang="de">Zuerst haben wir 1.963 Stellungen geprüft. Darunter waren alle 1.275 Einzelbilder der Folgen um 12 und 21 Uhr. Dann haben wir jede volle Stunde des Tages untersucht, mit 30 Stellungen pro Sekunde. Mit den Endlagen waren das <strong>9.192 Stellungen</strong>. In 17 davon drangen Teile ineinander.</span><span class="en" lang="en">We first checked 1,963 positions, including all 1,275 frames of the noon and 9 pm sequences. We then sampled all 24 hourly sequences at 30 positions per second. Including the resting positions, that gave us <strong>9,192 positions</strong>. Parts overlapped in 17 of them.</span></p>
+   <p><span class="de" lang="de">Besonders eng wird es beim Aufziehen. Für 9, 10, 21 und 22 Uhr haben wir 74 Teile in 6.798 Stellungen geprüft. Als der Haken zurückschwang, haben wir 600 Stellungen pro Sekunde untersucht. Dabei zeigte sich, dass er zwischen zwei Filmbildern durch die Kante des Gegenarms lief.</span><span class="en" lang="en">The clearances are particularly tight during winding. We examined 74 parts in 6,798 positions at 9 and 10 am and again at 9 and 10 pm. Sampling the returning hook 600 times per second revealed a brief overlap with the edge of the opposing arm between two frames.</span></p>
+   <p><span class="de" lang="de">Jetzt gleitet der Haken an der Kante entlang. Das Seil kann am Taster ausweichen, und die Platte begrenzt den Weg des Fingers. Als wir die Prüfungen wiederholten, fanden wir in diesen Stellungen keine Überschneidungen mehr.</span><span class="en" lang="en">The hook now follows the edge. The cable can flex at the feeler, and the plate limits how far the finger moves. When we repeated the tests, we found no further intersections in those positions.</span></p>
+   <h3><span class="de" lang="de">Zwischen zwei Filmbildern</span><span class="en" lang="en">Between frames</span></h3>
+   <p><span class="de" lang="de">Für die Zeitlupe im Film haben wir die sechs Bolzen auf dem dritten Walzenrad noch einmal untersucht. 3,95 Sekunden nach Beginn der Mittagsfolge überschnitten sich zwei Flächen zwischen den Filmbildern. Die erneute Prüfung nach der Korrektur umfasste <strong>3.520 Stellungen</strong>. Dazu zählen die ersten 1.963, der Moment bei 3,95 Sekunden, 128 weitere Stellungen je Bolzen und die 788 Bilder der Nahaufnahmen.</span><span class="en" lang="en">For the slow motion shots we examined the six pins on the third drum wheel again. Two surfaces crossed between frames 3.95 seconds into the noon sequence. After adjusting the model, we checked <strong>3,520 positions</strong>. These include the first 1,963, the moment at 3.95 seconds, 128 additional positions per pin and all 788 close-up frames.</span></p>
+   <p><span class="de" lang="de">Folgt die Darstellung im Browser der Rechnung? In 325 Stellungen haben wir jeweils 1.776 Punkte direkt von der Grafikkarte ausgelesen. Diese <strong>577.200 Vergleiche</strong> erfassen alle 494 bewegten Bauteile sowie das gespannte Seil.</span><span class="en" lang="en">Does the browser show the motion we calculated? We read the coordinates of 1,776 points directly from the graphics processor in each of 325 positions. These <strong>577,200 comparisons</strong> cover all 494 moving parts as well as the cable under tension.</span></p>
+   <p><span class="de" lang="de">Auf dem Mac blieb das Seil innerhalb der Toleranz. Auf einer Intel-Grafikkarte wich ein Punkt nach 3,54 Sekunden zu weit von seiner Bahn ab. Wir zerlegen die Drehung der Trommel jetzt in Vierteldrehungen und berechnen den kleinen Restwinkel separat. Beim erneuten Test auf derselben Grafikkarte lagen alle Punkte innerhalb der ursprünglichen Grenzen.</span><span class="en" lang="en">On the Mac, the cable stayed within tolerance. On an Intel GPU, one point strayed too far from its path at 3.54 seconds. We now split the drum’s rotation into quarter turns and calculate the small remaining angle separately. When we repeated the test on that GPU, every point was within the original limits.</span></p>
+   <h3><span class="de" lang="de">Was die Prüfung offenlässt</span><span class="en" lang="en">What remains uncertain</span></h3>
+   <p><span class="de" lang="de">Einige Stellungen kommen in mehreren Tests vor. Die Zahlen lassen sich daher nicht addieren. Wir suchen nach Flächen, die einander schneiden, wenn sich Teile gegeneinander oder gegenüber dem Rahmen bewegen. Berührungen in derselben Ebene und Bewegungen zwischen den geprüften Stellungen erfasst der Test nicht. Die Angaben pro Sekunde beziehen sich auf die Zeit im Modell.</span><span class="en" lang="en">Several tests cover the same positions, so their totals overlap. We look for crossing surfaces on parts that move relative to one another or to the fixed frame. This test misses contact in a shared plane and motion between samples. Sampling rates refer to time in the model.</span></p>
+   <p><span class="de" lang="de">Wie groß die Kräfte sind, wie viel Spiel die Lager haben und wie der Antrieb in Trommel III aussieht, können wir aus den Fotos nicht bestimmen. Auch die Schwingungsdauer und die 1,1 Sekunden zwischen den Schlägen sind Annahmen. Die vorderen Windflügel stehen im Modell still, bis wir wissen, wie sie mit dem Schlagwerk verbunden sind.</span><span class="en" lang="en">The photographs cannot tell us the forces, the bearing clearances or the arrangement of the gears inside drum III. We estimated the pendulum period and the 1.1 seconds between strikes. The front vanes remain still because their connection to this striking train is unclear.</span></p>
+   <nav class="links"><a href="buehne/Herzschlag-K29.zip" download><span class="de" lang="de">Quellcode und Prüfdaten</span><span class="en" lang="en">Source and test data</span> ↓</a><a href="buehne/Turm29.glb" download><span class="de" lang="de">3D-Geometrie</span><span class="en" lang="en">3D geometry</span> · GLB ↓</a></nav>
+  </details>
+  <details id="hilfe"><summary><span class="de" lang="de">Bedienung, Ton und Dateien</span><span class="en" lang="en">Controls, sound and files</span></summary>
+   <p><span class="de" lang="de">Mit der Leertaste startest und stoppst du die Uhr. Die Pfeiltasten führen Bild für Bild vor und zurück. Mit + und − änderst du die Vergrößerung. Zieh am vergrößerten Bild, um den Ausschnitt zu verschieben. Escape schließt die Großansicht.</span><span class="en" lang="en">Press Space to play or pause. Use the arrow keys to step through the motion one frame at a time. Press + or − to zoom and drag to pan. Escape closes the expanded view.</span></p>
+   <p><span class="de" lang="de">Wähle „Am Zählrad drehen“ und zieh den goldenen Punkt am Rad. Mit den Pfeiltasten springst du von Schlag zu Schlag. Ziehst du den Punkt zurück, siehst du eine frühere Stellung. Der Aufzug der Uhr hat einen eigenen Antrieb.</span><span class="en" lang="en">Select “Turn the count wheel” and drag the gold marker. Use the arrow keys to move from strike to strike. Dragging back shows an earlier position. The winding mechanism has its own drive.</span></p>
+   <p><span class="de" lang="de">Der Browser erzeugt das Ticken und den Glockenklang passend zur Bewegung. Eine Tonaufnahme der Celler Uhr liegt uns nicht vor.</span><span class="en" lang="en">The browser generates the ticking and the sound of the bell as the mechanism moves. We have no recording of the clock in Celle.</span></p>
+   <nav class="links"><a href="buehne/Mittag.mp4"><span class="de" lang="de">Die zwölf Mittagsschläge</span><span class="en" lang="en">The twelve noon strikes</span> ↗</a><a href="ansicht.html?lang=de" data-link="old"><span class="de" lang="de">Die Uhr im früheren 3D-Modell</span><span class="en" lang="en">The earlier 3D model</span> ↗</a><a href="werk/Hinweise.txt"><span class="de" lang="de">Lizenzen</span><span class="en" lang="en">Licences</span></a></nav>
+  </details>
+ </section>
+</main>
+<footer class="wide"><a href="./?lang=de" data-link="home">← <span class="de" lang="de">Zur Ausstellung</span><span class="en" lang="en">Back to the exhibition</span></a><span>J. F. Weule · Bockenem</span><a href="https://history.promptpeak.ai/">PromptPeak History ↗</a></footer>
+<script defer src="heimweg.js"></script>
+<script type="module" src="buehne/uhr.js?v=854101db65f2"></script>
+</body></html>
