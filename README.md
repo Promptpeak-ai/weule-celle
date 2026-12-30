@@ -24,6 +24,18 @@ The first command lists the twelve strikes at noon. Between strikes the count wh
 
 **Watch the two wheels.** Over 78 strikes the count wheel makes a full turn while the front pin wheel makes half a turn in the opposite direction. [The test](inspect.mjs) checks the angles between consecutive strikes. It also recomputes the clearance at 3.95 seconds, taking account of the 48 sides of the pin in the 3D mesh.
 
+## Three pins for the prayer bell
+
+[Pick a pin in the photograph](https://history.promptpeak.ai/celle/herzschlag/en.html?lang=en#betglocke) and follow it in 3D. On 30 December 2026 the tower clock museum in Bockenem explained the purpose of the right brass wheel. It turns once every 24 hours. Morning, noon and evening, it triggers a separate mechanism that strikes the prayer bell nine times.
+
+```sh
+node check-prayer.mjs
+```
+
+[The test](check-prayer.mjs) follows the lever through 18,336 positions across all 24 hourly sequences. The pins beside 7, 12 and 6 lift it by 9.40°, 9.93° and 11.58° in the model. In the morning and evening, contact starts an hour before peak lift. Our [demonstration](prayer-bell.mjs) uses the return of the lever as the trigger. The exact trigger point, the parish’s prayer times and the hidden linkage are unknown. Sound and strike spacing are illustrative.
+
+The 27 daily prayer strikes are a separate listening example based on the museum’s reply. The simulation, weekly test and Blender timeline still count the hour strikes. The film predates the reply from Bockenem.
+
 ## Run a week of strikes
 
 ```sh
@@ -59,7 +71,7 @@ Open [the viewer](http://127.0.0.1:4198/raum.html?lang=en) with WebGL 2. Stop th
 | Do the positions line up? | We estimated 776 camera positions. In two of the photographs you can compare 16 points we marked by hand with their projections from the model. Both images also helped us build the model. These comparisons cannot establish physical dimensions. |
 | Does the clock count correctly? | [The solver](clock/woche/rueckweg_motor.mjs) and [the tally](clock/woche/wochenprobe.mjs) test the striking and winding cycle. We compare the [replay](clock/atelier/lauf/bewegung.mjs) with 82,120 calculated states. |
 | Do moving parts intersect? | The [triangle test](clock/atelier/lauf/raumtest.cpp) looks for transverse intersections at sampled positions, including between video frames. It skips faces in the same rigid group and coplanar faces. A clean run cannot establish continuous clearance or correct forces. |
-| What is uncertain? | Hidden connections, loads, the drive inside drum III, the role of the pins marked *Morgen, Mittag, Abend* and the final link to a bell remain inferences. The room, skyline, light and audio are interpretations. |
+| What is uncertain? | The loads, the drive inside drum III, the precise trigger for the prayer bell and the final linkages to the bells remain uncertain. The room, skyline, light and audio are interpretations. |
 
 [Source and reconstruction notes](https://history.promptpeak.ai/celle/herzschlag/takt-en.html?lang=en) · [Third-party notices](clock/werk/Hinweise.txt)
 

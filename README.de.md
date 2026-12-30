@@ -24,6 +24,18 @@ Der erste Befehl zeigt die zwölf Mittagsschläge. Zwischen zwei Schlägen dreht
 
 **Achte auf den Drehsinn.** Bei 78 Schlägen dreht sich das Zählrad einmal. Das vordere Stiftrad macht in derselben Zeit eine halbe Umdrehung in Gegenrichtung. [Die Prüfung](inspect.mjs) vergleicht die beiden Winkel zwischen aufeinanderfolgenden Schlägen. Außerdem berechnet sie den Abstand zur Hebelauflage bei 3,95 Sekunden. Sie berücksichtigt dabei die 48 Seiten des Bolzens im 3D-Netz.
 
+## Drei Stifte für die Betglocke
+
+[Wähle einen Stift auf dem Originalfoto](https://history.promptpeak.ai/celle/herzschlag/?lang=de#betglocke) und verfolge ihn in 3D. In seiner Antwort vom 30. Dezember 2026 erklärte uns das Turmuhren- und Heimatmuseum Bockenem den Zweck des rechten Messingrads. Es dreht sich einmal in 24 Stunden. Morgens, mittags und abends löst es ein eigenes Betglockenwerk aus, das jeweils neunmal schlägt.
+
+```sh
+node check-prayer.mjs
+```
+
+[Die Prüfung](check-prayer.mjs) verfolgt den Hebel in 18.336 Stellungen aus allen 24 Stundenfolgen. Die Stifte bei 7, 12 und 6 heben ihn im Modell um 9,40°, 9,93° und 11,58°. Morgens und abends beginnt der Kontakt eine Stunde vor dem höchsten Hub. In der [Vorführung](prayer-bell.mjs) löst deshalb das Zurückfallen den Ruf aus. Die Schaltkante, die Zeiten im Turm und das verdeckte Gestänge bleiben offen. Klang und Schlagabstände sind nachgebildet.
+
+Die 27 Schläge der Betglocke pro Tag sind eine eigene Hörprobe nach der Auskunft des Museums. Die Simulation, der Wochentest und die Blender-Zeitleiste zählen weiterhin die Stundenschläge. Der Film entstand vor der Antwort aus Bockenem.
+
 ## Eine Woche durchrechnen
 
 ```sh
@@ -59,7 +71,7 @@ node ansehen.mjs
 | Stimmen die Positionen? | Wir haben 776 Kamerapositionen geschätzt. Auf zwei der Fotos kannst du je 16 markierte Punkte mit den Positionen im Modell vergleichen. Beide Aufnahmen flossen in die Rekonstruktion ein. Daraus lässt sich keine Maßgenauigkeit in Millimetern ableiten. |
 | Stimmt die Schlagzahl? | [Die Bewegungsrechnung](clock/woche/rueckweg_motor.mjs) und [die Zählprobe](clock/woche/wochenprobe.mjs) prüfen Schlagwerk und Aufzug. Wir vergleichen die [Wiedergabe](clock/atelier/lauf/bewegung.mjs) mit 82.120 berechneten Zuständen. |
 | Durchdringen sich Teile? | Die [Flächenprüfung](clock/atelier/lauf/raumtest.cpp) prüft, ob sich die Dreiecke zweier Bauteile schneiden. Sie erfasst auch ausgewählte Stellungen zwischen Videobildern. Wir lassen Flächen derselben starren Gruppe und Flächen in derselben Ebene aus. Das Verfahren kann Kontakte zwischen Stichproben übersehen und prüft keine Kräfte. |
-| Was bleibt offen? | Die Fotos zeigen weder alle Verbindungen noch die tatsächlichen Lasten. Für den Antrieb in Trommel III, die Stifte bei *Morgen, Mittag, Abend* und den letzten Weg zur Glocke gibt es noch offene Fragen. Turmraum, Stadtblick, Licht und Klang sind für die Szene gestaltet. |
+| Was bleibt offen? | Die Fotos zeigen weder alle Verbindungen noch die tatsächlichen Lasten. Offen sind der Antrieb in Trommel III, die genaue Auslösung des Betglockenwerks und die letzten Verbindungen zu den Glocken. Turmraum, Stadtblick, Licht und Klang sind für die Szene gestaltet. |
 
 [Quellen und Rekonstruktion](https://history.promptpeak.ai/celle/herzschlag/takt.html?lang=de) · [Hinweise zu fremden Komponenten](clock/werk/Hinweise.txt)
 

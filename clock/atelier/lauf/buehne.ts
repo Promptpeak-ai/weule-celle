@@ -43,7 +43,7 @@ const focal=all<HTMLButtonElement>('[data-view]')
 const intro:Record<string,string>={
  kammer:t('Beobachte das kleine Zifferblatt über dem blauen Gestell.','Watch the small dial above the blue frame.'),
  raeder:t('Achte auf die Skala des mittleren Rads. Von der Fünf zur Sechs ist der Abstand kleiner als von der Elf zur Zwölf.','Look at the scale on the middle wheel. Five and six are closer together than eleven and twelve.'),
- stift:t('Mittags hebt der Stift den kurzen Arm. Der Hebel dreht sich um sein Lager rechts im blauen Bogen.','At noon a pin lifts the short arm. The lever pivots on the right side of the blue frame.'),
+ stift:t('Mittags hebt ein Stift den kurzen Arm. Das rechte Rad löst dreimal am Tag das Betglockenwerk aus.','At noon a pin lifts the short arm. The right wheel triggers the prayer bell mechanism three times a day.'),
  zug:t('Die Öse folgt dem Hebel. Bei jedem Schlag fällt der Draht zurück.','The loop follows the lever. With each strike the wire drops back.'),
  haken:t('Um neun kippt die Querstange. Achte auf den Haken knapp über dem unteren Träger.','At nine the crossbar tips. Watch the hook just above the lower beam.'),
  innen:t('In unserer Rekonstruktion von Trommel III rollt ein Planetenrad zwischen Hohlrad und Sonnenrad.','Inside drum III we propose a planet gear rolling between the ring gear and the sun gear.'),
@@ -62,7 +62,7 @@ const info=(i:number)=>{
  const dest=entry[4]
  const by:Record<string,string>={drive:targets.test,original:targets.original,links:link('kammer','links'),vergleich:targets.compare,
   crank:link('wellen/kurbel/index','fotos'),five:link(de?'takt':'takt-en','gravur'),
-  prayer:(de?'./?lang=de':'en.html?lang=en')+'#spuren',pinClip:link('aufbau','saal','&s=60'),anchorClip:link('aufbau','saal','&s=29'),
+  prayer:(de?'./?lang=de':'en.html?lang=en')+'#betglocke',pinClip:link('aufbau','saal','&s=60'),anchorClip:link('aufbau','saal','&s=29'),
   a2:link('wellen/film','stoss'),return:link(de?'takt':'takt-en','aufzug'),pin:link(de?'takt':'takt-en','zahlen'),
   count:targets.test,mechanism:targets.path,bolzenkreis:link('wellen/hub','bolzen'),waage:link('wellen/hub','waage'),
   hub:link('wellen/hub','hub'),linksI:link('wellen/hub','hub','&trommel=I'),teilkreis:link(path,'teilkreis')}
